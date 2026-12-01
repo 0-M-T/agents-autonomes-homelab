@@ -1,0 +1,45 @@
+# Configuration des agents autonomes. Copier en /etc/agents/agents.conf et adapter.
+# Sourcé par tous les scripts (bash). Aucun secret ici : les jetons vivent dans
+# $AGENT_HOME/secrets/, lisibles par root seulement.
+
+# Dossier d'état : scripts installés, journaux, curseur, verrous.
+AGENT_HOME=/opt/agents
+# Clone de travail dédié du dépôt d'infrastructure (jamais partagé avec une session interactive).
+AGENT_REPO=/opt/agents/depot
+# Dépôt GitHub de l'infrastructure (owner/nom), et dépôts suivis par le résumé quotidien.
+AGENT_REPO_SLUG=moi/infra
+AGENT_DEPOTS="moi/infra moi/dotfiles"
+
+# Moteur du cycle : `claude` (Claude seul) ou `gemini-first` (Gemini isolé d'abord, Claude ensuite).
+AGENT_MOTEUR=gemini-first
+# Modèle Claude du cycle (alias de Claude Code) et délai maximal d'un cycle.
+AGENT_MODELE=sonnet
+AGENT_TIMEOUT=45m
+# Utilisateur Unix isolé du relais Gemini : sans sudo, sans clé SSH, hors groupe docker,
+# sortie LAN coupée par nftables (voir README).
+GEMINI_USER=agentgem
+GEMINI_EMAIL=agent@example.invalid
+
+# Notifications ntfy : sujet des messages, sujet des réponses d'accord.
+NTFY_URL_BASE=https://ntfy.example.lan
+NTFY_SUJET=agents
+NTFY_SUJET_ACCORDS=agents-accords
+
+# Proxmox : alias SSH (dans ~/.ssh/config) d'un compte avec sudo limité à pct/qm/pvesm/pvesh,
+# nom du nœud, seuil de remplissage du thin pool au-delà duquel aucun snapshot n'est pris.
+PVE_SSH=pve
+PVE_NODE=pve
+SNAPSHOT_RETENTION_JOURS=3
+SNAPSHOT_SEUIL_THIN=85
+# Invités que le garde-fou du batch interdit d'arrêter (séparés par des espaces).
+INVITES_CRITIQUES="100 101"
+
+# Relevé d'état passé à Gemini : commandes de lecture seule, une par ligne.
+ETAT_COMMANDES=(
+  "ssh -o BatchMode=yes $PVE_SSH sudo pct list"
+  "ssh -o BatchMode=yes $PVE_SSH sudo qm list"
+  "ssh -o BatchMode=yes $PVE_SSH sudo pvesm status"
+)
+
+# Métriques textfile Prometheus (node-exporter).
+TEXTFILE_DIR=/var/lib/prometheus/node-exporter

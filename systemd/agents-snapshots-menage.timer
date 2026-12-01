@@ -1,0 +1,9 @@
+[Unit]
+Description=Purge nocturne des snapshots agent
+
+[Timer]
+OnCalendar=*-*-* 04:40:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

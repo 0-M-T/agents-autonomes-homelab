@@ -1,0 +1,7 @@
+[Unit]
+Description=Traitement des réponses d'accord ntfy
+
+[Service]
+Type=oneshot
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/opt/agents/bin/accord.sh process

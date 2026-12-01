@@ -1,0 +1,12 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck -S warning bin/*.sh install.sh
+      - run: python3 tests/test_garde_batch.py
+      - run: python3 hooks/garde-interactif.py --selftest
+      - run: python3 bin/aiguillage.py --selftest
+      - run: pipx run ruff check --isolated --select E9,F bin hooks tests

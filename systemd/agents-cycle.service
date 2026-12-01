@@ -1,0 +1,8 @@
+[Unit]
+Description=Cycle d'agent autonome
+
+[Service]
+Type=oneshot
+TimeoutStartSec=1h
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/opt/agents/bin/cycle.sh
